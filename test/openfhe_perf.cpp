@@ -1,4 +1,6 @@
 
+#include <sys/resource.h>
+
 #include <chrono>
 #include <complex>
 #include <cstdint>
@@ -41,6 +43,14 @@ static uint64_t time_ns() {
   return std::chrono::duration_cast<std::chrono::nanoseconds>(
              std::chrono::steady_clock::now().time_since_epoch())
       .count();
+}
+
+long get_peak_rss_kb(void) {
+  struct rusage usage;
+
+  if (getrusage(RUSAGE_SELF, &usage) != 0) return -1;
+
+  return usage.ru_maxrss;
 }
 
 static void print_perf(const char* name, uint64_t start, uint64_t end,
@@ -298,6 +308,12 @@ int main() {
   // ----------------------------------------------
 
   perf_decrypt(cc, keys.secretKey, ct);
+
+  // ----------------------------------------------
+  // RAM Usage
+  // ----------------------------------------------
+
+  std::cout << "Max RAM Usage: " << get_peak_rss_kb() << std::endl;
 
   // ----------------------------------------------
   // End

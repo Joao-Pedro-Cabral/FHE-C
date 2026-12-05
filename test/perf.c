@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/resource.h>
 #include <time.h>
 
 #include "ckks.h"
@@ -35,6 +36,14 @@ static uint64_t time_ns(void) {
   clock_gettime(CLOCK_MONOTONIC, &ts);
 
   return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
+
+long get_peak_rss_kb(void) {
+  struct rusage usage;
+
+  if (getrusage(RUSAGE_SELF, &usage) != 0) return -1;
+
+  return usage.ru_maxrss;
 }
 
 static void perf_elem_wise(vec_t* v, poly_t d, const poly_t a, const poly_t b,
@@ -387,6 +396,8 @@ int main() {
   ciphertext_new(&ct, &ckks_params.rns);
   perf_encrypt(&ct, p, &ckks_params);
   perf_decrypt(p, &ct, &ckks_params);
+
+  printf("Max RAM Usage: %ld\n", get_peak_rss_kb());
 
   // Free
   free(buf);
