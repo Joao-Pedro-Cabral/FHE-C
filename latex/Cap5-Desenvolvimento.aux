@@ -1,0 +1,170 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\citation{iso_c_2018}
+\citation{arm_neon_intrinsics}
+\citation{al2022openfhe}
+\citation{Rabin1980}
+\@writefile{toc}{\setlength  {\cftchapterindent }{0em} \setlength  {\cftchapternumwidth }{\cftlastnumwidth }}
+\@writefile{toc}{\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase    []{Work Development}}{51}{chapter.5}\protected@file@percent }
+\newlabel{cap:desenvolvimento}{{5}{51}{\texorpdfstring {\MakeTextUppercase {\tempf@rtoc }}{\tempf@rtoc }}{chapter.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Used Technologies}{51}{section.5.1}\protected@file@percent }
+\@writefile{brf}{\backcite{iso_c_2018}{{51}{5.1}{section.5.1}}}
+\@writefile{brf}{\backcite{arm_neon_intrinsics}{{51}{5.1}{section.5.1}}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Project and Implementation}{51}{section.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}Algorithmic Analysis and Implementation}{51}{subsection.5.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1.1}Context Generation}{51}{subsubsection.5.2.1.1}\protected@file@percent }
+\@writefile{brf}{\backcite{al2022openfhe}{{51}{5.2.1.1}{subsubsection.5.2.1.1}}}
+\citation{HardyWright1979}
+\citation{Brent1980}
+\citation{stallings2014network}
+\@writefile{brf}{\backcite{Rabin1980}{{52}{5.2.1.1}{subsubsection.5.2.1.1}}}
+\@writefile{brf}{\backcite{HardyWright1979}{{52}{5.2.1.1}{subsubsection.5.2.1.1}}}
+\@writefile{brf}{\backcite{Brent1980}{{52}{5.2.1.1}{subsubsection.5.2.1.1}}}
+\@writefile{brf}{\backcite{stallings2014network}{{52}{5.2.1.1}{subsubsection.5.2.1.1}}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1.2}Key Generation}{52}{subsubsection.5.2.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1.3}Encryption}{52}{subsubsection.5.2.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1.4}Decryption}{53}{subsubsection.5.2.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}Orange Pi 4 Pro Implementation}{53}{subsection.5.2.2}\protected@file@percent }
+\newlabel{work:arm}{{5.2.2}{53}{Orange Pi 4 Pro Implementation}{subsection.5.2.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2.1}AES-CTR}{53}{subsubsection.5.2.2.1}\protected@file@percent }
+\newlabel{work:aes}{{5.2.2.1}{53}{AES-CTR}{subsubsection.5.2.2.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.2.1.1}Pseudorandom data generation}{53}{paragraph.5.2.2.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.2.1.2}Round-key generation}{53}{paragraph.5.2.2.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2.2}Sampling Procedures}{54}{subsubsection.5.2.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.2.2.1}Ternary and Uniform Sampling}{54}{paragraph.5.2.2.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces AES Round-Key Generation $f$ from the previous round-key $a$ using ARM NEON instructions. $RC_j = \text  {RCon}[i/N_k]$. $S$: Application of \textbf  {SubBytes}.}}{55}{figure.5.5}\protected@file@percent }
+\newlabel{fig::aes_round}{{5}{55}{AES Round-Key Generation $f$ from the previous round-key $a$ using ARM NEON instructions. $RC_j = \text {RCon}[i/N_k]$. $S$: Application of \textbf {SubBytes}}{figure.5.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.2.2.2}Binomial Sampling}{55}{paragraph.5.2.2.2.2}\protected@file@percent }
+\citation{boemer2021intel}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2.3}Modular Arithmetic}{56}{subsubsection.5.2.2.3}\protected@file@percent }
+\@writefile{brf}{\backcite{boemer2021intel}{{56}{5.2.2.3}{subsubsection.5.2.2.3}}}
+\citation{plantard2021efficient}
+\citation{kim2022ark}
+\@writefile{brf}{\backcite{plantard2021efficient}{{57}{5.2.2.3}{subsubsection.5.2.2.3}}}
+\@writefile{brf}{\backcite{kim2022ark}{{57}{5.2.2.3}{subsubsection.5.2.2.3}}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2.4}NTT and INTT}{57}{subsubsection.5.2.2.4}\protected@file@percent }
+\newlabel{work::arm::ntt}{{5.2.2.4}{57}{NTT and INTT}{subsubsection.5.2.2.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Stage-merging strategy for the scalar CT-NTT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stages 2--4 are merged using an interleaved access pattern, whereas stages 5--8 are merged using a blocked access pattern.}}{59}{figure.5.6}\protected@file@percent }
+\newlabel{fig::ct_scalar}{{6}{59}{Stage-merging strategy for the scalar CT-NTT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stages 2--4 are merged using an interleaved access pattern, whereas stages 5--8 are merged using a blocked access pattern}{figure.5.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2.5}DFT and IDFT}{59}{subsubsection.5.2.2.5}\protected@file@percent }
+\citation{openmp}
+\citation{al2022openfhe}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.3}Multi-Core Implementation}{61}{subsection.5.2.3}\protected@file@percent }
+\@writefile{brf}{\backcite{openmp}{{61}{5.2.3}{subsection.5.2.3}}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3.1}Parallelization Overview}{61}{subsubsection.5.2.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.3.1.1}Parallel Region Instantiation}{61}{paragraph.5.2.3.1.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Stage-merging strategy for the vector GD-IDFT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stage 1 and Stages 2--4 are merged using a mixed interleaved-blocked access pattern, whereas stages 5--8 are merged using a blocked access pattern.}}{62}{figure.5.7}\protected@file@percent }
+\newlabel{fig::gs_vector}{{7}{62}{Stage-merging strategy for the vector GD-IDFT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stage 1 and Stages 2--4 are merged using a mixed interleaved-blocked access pattern, whereas stages 5--8 are merged using a blocked access pattern}{figure.5.7}{}}
+\@writefile{brf}{\backcite{al2022openfhe}{{63}{5.2.3.1.1}{paragraph.5.2.3.1.1}}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.3.1.2}CKKS Operations Parallelization}{63}{paragraph.5.2.3.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {5.2.3.1.3}Pseudo-Random Number Generation}{63}{paragraph.5.2.3.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3.2}Deterministic Pseudo-Random Number Generation}{64}{subsubsection.5.2.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3.3}Sampling Routines}{65}{subsubsection.5.2.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3.4}DFT and NTT}{65}{subsubsection.5.2.3.4}\protected@file@percent }
+\citation{al2022openfhe}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Tests and Evaluation}{66}{section.5.3}\protected@file@percent }
+\citation{martin2025hydia}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Multi-Core Stage-merging strategy for the vector GD-IDFT with $n=256$ and two threads. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Elements processed by the same thread are enclosed within the same rectangle with rounded corners. Thread 0 and Thread 1 are respectively represented by the blue and red colors. Synchronizations are highlight in yellow between merged stages.}}{67}{figure.5.8}\protected@file@percent }
+\newlabel{fig::multi_core_gs_vector}{{8}{67}{Multi-Core Stage-merging strategy for the vector GD-IDFT with $n=256$ and two threads. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Elements processed by the same thread are enclosed within the same rectangle with rounded corners. Thread 0 and Thread 1 are respectively represented by the blue and red colors. Synchronizations are highlight in yellow between merged stages}{figure.5.8}{}}
+\@writefile{brf}{\backcite{al2022openfhe}{{67}{5.3}{section.5.3}}}
+\@writefile{brf}{\backcite{martin2025hydia}{{67}{5.3}{section.5.3}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Primitives Performance}{68}{subsection.5.3.1}\protected@file@percent }
+\newlabel{test:primitive}{{5.3.1}{68}{Primitives Performance}{subsection.5.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}CKKS Operations Performance}{68}{subsection.5.3.2}\protected@file@percent }
+\newlabel{test:ops}{{5.3.2}{68}{CKKS Operations Performance}{subsection.5.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Speedup of the optimized primitives over the baseline.}}{69}{table.5.1}\protected@file@percent }
+\newlabel{tab::evaluation::speedups_prim}{{1}{69}{Speedup of the optimized primitives over the baseline}{table.5.1}{}}
+\citation{al2022openfhe}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Multi-Thread Execution Speedup for N=$2^{15}$ and L=16}}{70}{figure.5.9}\protected@file@percent }
+\newlabel{fig:speedups_chart}{{9}{70}{Multi-Thread Execution Speedup for N=$2^{15}$ and L=16}{figure.5.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}Comparison with the State-of-the-Art}{70}{subsection.5.3.3}\protected@file@percent }
+\newlabel{test:soa}{{5.3.3}{70}{Comparison with the State-of-the-Art}{subsection.5.3.3}{}}
+\@writefile{brf}{\backcite{al2022openfhe}{{70}{5.3.3}{subsection.5.3.3}}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Speedup of the optimized CKKS operations over the baseline.}}{71}{table.5.2}\protected@file@percent }
+\newlabel{tab::evaluation::speedups_ops}{{2}{71}{Speedup of the optimized CKKS operations over the baseline}{table.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Speedup of the optimized CKKS operations over OpenFHE for $8$ threads.}}{72}{table.5.3}\protected@file@percent }
+\newlabel{tab::evaluation::speedups_openfhe}{{3}{72}{Speedup of the optimized CKKS operations over OpenFHE for $8$ threads}{table.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Maximum RAM usage (in MB) per CKKS parametrization and code version.}}{73}{table.5.4}\protected@file@percent }
+\newlabel{tab::evaluation::ram}{{4}{73}{Maximum RAM usage (in MB) per CKKS parametrization and code version}{table.5.4}{}}
+\@setckpt{Cap5-Desenvolvimento}{
+\setcounter{page}{74}
+\setcounter{equation}{0}
+\setcounter{enumi}{0}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{@memmarkcntra}{0}
+\setcounter{storedpagenumber}{1}
+\setcounter{book}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{5}
+\setcounter{section}{3}
+\setcounter{subsection}{3}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{@ppsavesec}{0}
+\setcounter{@ppsaveapp}{0}
+\setcounter{vslineno}{0}
+\setcounter{poemline}{0}
+\setcounter{modulo@vs}{0}
+\setcounter{memfvsline}{0}
+\setcounter{verse}{0}
+\setcounter{chrsinstr}{0}
+\setcounter{poem}{0}
+\setcounter{newflo@tctr}{16}
+\setcounter{@contsubnum}{0}
+\setcounter{section@level}{0}
+\setcounter{maxsecnumdepth}{4}
+\setcounter{sidefootnote}{0}
+\setcounter{pagenote}{0}
+\setcounter{pagenoteshadow}{0}
+\setcounter{memfbvline}{0}
+\setcounter{bvlinectr}{0}
+\setcounter{cp@cntr}{0}
+\setcounter{ism@mctr}{0}
+\setcounter{xsm@mctr}{0}
+\setcounter{csm@mctr}{0}
+\setcounter{ksm@mctr}{0}
+\setcounter{xksm@mctr}{0}
+\setcounter{cksm@mctr}{0}
+\setcounter{msm@mctr}{0}
+\setcounter{xmsm@mctr}{0}
+\setcounter{cmsm@mctr}{0}
+\setcounter{bsm@mctr}{0}
+\setcounter{workm@mctr}{0}
+\setcounter{sheetsequence}{76}
+\setcounter{lastsheet}{82}
+\setcounter{lastpage}{80}
+\setcounter{figure}{9}
+\setcounter{lofdepth}{1}
+\setcounter{table}{4}
+\setcounter{lotdepth}{1}
+\setcounter{Item}{0}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{0}
+\setcounter{memhycontfloat}{0}
+\setcounter{Hpagenote}{0}
+\setcounter{abntex@bookmarkcounter}{8}
+\setcounter{alineasi}{0}
+\setcounter{alineasii}{0}
+\setcounter{subalineasi}{0}
+\setcounter{incisosi}{0}
+\setcounter{ABCIaux}{0}
+\setcounter{ABCImax}{0}
+\setcounter{AM@survey}{0}
+\setcounter{parentequation}{0}
+\setcounter{ALG@line}{4}
+\setcounter{ALG@rem}{0}
+\setcounter{ALG@nested}{0}
+\setcounter{ALG@Lnr}{2}
+\setcounter{ALG@blocknr}{10}
+\setcounter{ALG@storecount}{0}
+\setcounter{ALG@tmpcounter}{0}
+\setcounter{algorithm}{2}
+\setcounter{loadepth}{1}
+\setcounter{quadro}{0}
+\setcounter{loqdepth}{1}
+}

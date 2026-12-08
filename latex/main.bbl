@@ -1,0 +1,320 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[{Arm Limited} 2021]{arm_neon_intrinsics}
+\abntrefinfo{{Arm Limited}}{{Arm Limited}}{2021}
+{{Arm Limited}. \emph{{Arm Neon Intrinsics Reference}}.
+[S.l.], 2021. Arm C Language Extensions (ACLE).}
+
+\bibitem[{Arm Limited} 2023]{arm2023cortexa55}
+\abntrefinfo{{Arm Limited}}{{Arm Limited}}{2023}
+{{Arm Limited}. \emph{{Arm Cortex-A55 Core Technical Reference Manual}}.
+[S.l.], 2023. Dispon{\'\i}vel em:
+  \url{https://documentation-service.arm.com/static/649ac6d4df6cd61d528c2bf1}.}
+
+\bibitem[Azad et al. 2023]{azad2023rise}
+\abntrefinfo{Azad et al.}{AZAD et al.}{2023}
+{AZAD, Z. et al. Rise: Risc-v soc for en/decryption acceleration on the edge
+  for homomorphic encryption.
+\emph{IEEE Transactions on Very Large Scale Integration (VLSI) Systems}, IEEE,
+  v.~31, n.~10, p. 1523--1536, 2023.}
+
+\bibitem[Badawi et al. 2022]{al2022openfhe}
+\abntrefinfo{Badawi et al.}{BADAWI et al.}{2022}
+{BADAWI, A. A. et al. Openfhe: Open-source fully homomorphic encryption
+  library. In:  \emph{proceedings of the 10th workshop on encrypted computing
+  \& applied homomorphic cryptography}. [S.l.: s.n.], 2022. p. 53--63.}
+
+\bibitem[Barrett 1986]{barrett1986implementing}
+\abntrefinfo{Barrett}{BARRETT}{1986}
+{BARRETT, P. {Implementing the Rivest Shamir and Adleman Public Key Encryption
+  Algorithm on a Standard Digital Signal Processor}. In:  SPRINGER.
+  \emph{Conference on the Theory and Application of Cryptographic Techniques}.
+  [S.l.], 1986. p. 311--323.}
+
+\bibitem[Boemer et al. 2021]{boemer2021intel}
+\abntrefinfo{Boemer et al.}{BOEMER et al.}{2021}
+{BOEMER, F. et al. Intel hexl: Accelerating homomorphic encryption with intel
+  avx512-ifma52. In:  \emph{Proceedings of the 9th on Workshop on Encrypted
+  Computing \& Applied Homomorphic Cryptography}. [S.l.: s.n.], 2021. p.
+  57--62.}
+
+\bibitem[Bossuat et al. 2021]{bossuat2021efficient}
+\abntrefinfo{Bossuat et al.}{BOSSUAT et al.}{2021}
+{BOSSUAT, J.-P. et al. Efficient bootstrapping for approximate homomorphic
+  encryption with non-sparse keys. In:  SPRINGER. \emph{Annual International
+  Conference on the Theory and Applications of Cryptographic Techniques}.
+  [S.l.], 2021. p. 587--617.}
+
+\bibitem[Brakerski, Gentry e Vaikuntanathan 2014]{brakerski2014leveled}
+\abntrefinfo{Brakerski, Gentry e Vaikuntanathan}{BRAKERSKI; GENTRY;
+  VAIKUNTANATHAN}{2014}
+{BRAKERSKI, Z.; GENTRY, C.; VAIKUNTANATHAN, V. {(Leveled) fully homomorphic
+  encryption without bootstrapping}.
+\emph{ACM Transactions on Computation Theory (TOCT)}, ACM New York, NY, USA,
+  v.~6, n.~3, p. 1--36, 2014.}
+
+\bibitem[Brent 1980]{Brent1980}
+\abntrefinfo{Brent}{BRENT}{1980}
+{BRENT, R.~P. An improved monte carlo factorization algorithm.
+\emph{BIT Numerical Mathematics}, v.~20, n.~2, p. 176--184, 1980.}
+
+\bibitem[Chen et al. 2026]{chen2026hi}
+\abntrefinfo{Chen et al.}{CHEN et al.}{2026}
+{CHEN, F. et al. Hi-ckks: Is high-throughput neglected? reimagining ckks
+  efficiency with parallelism.
+\emph{IEEE Transactions on Industrial Informatics}, IEEE, 2026.}
+
+\bibitem[Chen, Chillotti e Song 2019]{chen2019improved}
+\abntrefinfo{Chen, Chillotti e Song}{CHEN; CHILLOTTI; SONG}{2019}
+{CHEN, H.; CHILLOTTI, I.; SONG, Y. Improved bootstrapping for approximate
+  homomorphic encryption. In:  SPRINGER. \emph{Annual International Conference
+  on the Theory and Applications of Cryptographic Techniques}. [S.l.], 2019. p.
+  34--54.}
+
+\bibitem[Cheon et al. 2023]{cheon2023homomorphic}
+\abntrefinfo{Cheon et al.}{CHEON et al.}{2023}
+{CHEON, J.~H. et al. Homomorphic multiple precision multiplication for ckks and
+  reduced modulus consumption. In:  \emph{Proceedings of the 2023 ACM SIGSAC
+  Conference on Computer and Communications Security}. [S.l.: s.n.], 2023. p.
+  696--710.}
+
+\bibitem[Cheon, Han e Hhan 2018]{cheon2018faster}
+\abntrefinfo{Cheon, Han e Hhan}{CHEON; HAN; HHAN}{2018}
+{CHEON, J.~H.; HAN, K.; HHAN, M. Faster homomorphic discrete fourier transforms
+  and improved fhe bootstrapping.
+\emph{Cryptology ePrint Archive}, 2018.}
+
+\bibitem[Cheon et al. 2018]{cheon2018bootstrapping}
+\abntrefinfo{Cheon et al.}{CHEON et al.}{2018a}
+{CHEON, J.~H. et al. Bootstrapping for approximate homomorphic encryption. In:
+  SPRINGER. \emph{Annual International Conference on the Theory and
+  Applications of Cryptographic Techniques}. [S.l.], 2018. p. 360--384.}
+
+\bibitem[Cheon et al. 2018]{cheon2018full}
+\abntrefinfo{Cheon et al.}{CHEON et al.}{2018b}
+{CHEON, J.~H. et al. A full rns variant of approximate homomorphic encryption.
+  In:  SPRINGER. \emph{International conference on selected areas in
+  cryptography}. [S.l.], 2018. p. 347--368.}
+
+\bibitem[Cheon et al. 2025]{cheon2025ship}
+\abntrefinfo{Cheon et al.}{CHEON et al.}{2025}
+{CHEON, J.~H. et al. Ship: A shallow and highly parallelizable ckks
+  bootstrapping algorithm. In:  SPRINGER. \emph{Annual International Conference
+  on the Theory and Applications of Cryptographic Techniques}. [S.l.], 2025. p.
+  398--428.}
+
+\bibitem[Cheon et al. 2017]{cheon2017homomorphic}
+\abntrefinfo{Cheon et al.}{CHEON et al.}{2017}
+{CHEON, J.~H. et al. {Homomorphic encryption for arithmetic of approximate
+  numbers}. In:  SPRINGER. \emph{International conference on the theory and
+  application of cryptology and information security}. [S.l.], 2017. p.
+  409--437.}
+
+\bibitem[Chillotti et al. 2020]{chillotti2020tfhe}
+\abntrefinfo{Chillotti et al.}{CHILLOTTI et al.}{2020}
+{CHILLOTTI, I. et al. Tfhe: Fast fully homomorphic encryption over the torus:
+  I. chillotti et al.
+\emph{Journal of Cryptology}, Springer, v.~33, n.~1, p. 34--91, 2020.}
+
+\bibitem[Cooley e Tukey 1965]{cooley1965algorithm}
+\abntrefinfo{Cooley e Tukey}{COOLEY; TUKEY}{1965}
+{COOLEY, J.~W.; TUKEY, J.~W. {An Algorithm for the Machine Calculation of
+  Complex Fourier Series}.
+\emph{Mathematics of Computation}, JSTOR, v.~19, n.~90, p. 297--301, 1965.}
+
+\bibitem[Fan e Vercauteren 2012]{fan2012somewhat}
+\abntrefinfo{Fan e Vercauteren}{FAN; VERCAUTEREN}{2012}
+{FAN, J.; VERCAUTEREN, F. Somewhat practical fully homomorphic encryption.
+\emph{Cryptology ePrint Archive}, 2012.}
+
+\bibitem[Fan et al. 2025]{fan2025fast}
+\abntrefinfo{Fan et al.}{FAN et al.}{2025}
+{FAN, S. et al. Fast: An fhe accelerator for scalable-parallelism with
+  tunable-bit. In:  \emph{Proceedings of the 52nd Annual International
+  Symposium on Computer Architecture}. [S.l.: s.n.], 2025. p. 92--106.}
+
+\bibitem[{G1 São Paulo} 2026]{g1_smart_sampa_2026}
+\abntrefinfo{{G1 São Paulo}}{{G1 São Paulo}}{2026}
+{{G1 São Paulo}. \emph{{Prefeitura de SP nega falha de segurança no Smart
+  Sampa e atribui vazamento de dados a servidor}}. 2026.
+  \url{https://g1.globo.com/sp/sao-paulo/noticia/2026/10/20/prefeitura-de-sp-nega-falha-de-seguranca-no-smart-sampa-e-atribui-vazamento-de-dados-a-servidor.ghtml}.
+Accessed: December 4, 2026.}
+
+\bibitem[Gentleman e Sande 1966]{gentleman1966fast}
+\abntrefinfo{Gentleman e Sande}{GENTLEMAN; SANDE}{1966}
+{GENTLEMAN, W.~M.; SANDE, G. {Fast Fourier Transforms: for fun and profit}. In:
+   \emph{November 7-10, 1966, Fall Joint Computer Conference}. [S.l.: s.n.],
+  1966. p. 563--578.}
+
+\bibitem[Halevi e Shoup 2014]{halevi2014algorithms}
+\abntrefinfo{Halevi e Shoup}{HALEVI; SHOUP}{2014}
+{HALEVI, S.; SHOUP, V. Algorithms in helib. In:  SPRINGER. \emph{Annual
+  Cryptology Conference}. [S.l.], 2014. p. 554--571.}
+
+\bibitem[Halevi e Shoup 2018]{halevi2018faster}
+\abntrefinfo{Halevi e Shoup}{HALEVI; SHOUP}{2018}
+{HALEVI, S.; SHOUP, V. Faster homomorphic linear transformations in helib. In:
+  SPRINGER. \emph{Annual International Cryptology Conference}. [S.l.], 2018. p.
+  93--120.}
+
+\bibitem[Han e Ki 2020]{han2020better}
+\abntrefinfo{Han e Ki}{HAN; KI}{2020}
+{HAN, K.; KI, D. Better bootstrapping for approximate homomorphic encryption.
+  In:  SPRINGER. \emph{Cryptographers’ Track at the RSA Conference}. [S.l.],
+  2020. p. 364--390.}
+
+\bibitem[Hardy e Wright 1979]{HardyWright1979}
+\abntrefinfo{Hardy e Wright}{HARDY; WRIGHT}{1979}
+{HARDY, G.~H.; WRIGHT, E.~M. \emph{An Introduction to the Theory of Numbers}.
+  5. ed. [S.l.]: Oxford University Press, 1979.}
+
+\bibitem[{International Organization for Standardization} 2018]{iso_c_2018}
+\abntrefinfo{{International Organization for Standardization}}{{International
+  Organization for Standardization}}{2018}
+{{International Organization for Standardization}. \emph{Information technology
+  --- Programming languages --- C}.
+[S.l.], 2018.}
+
+\bibitem[Jung et al. 2021]{jung2021accelerating}
+\abntrefinfo{Jung et al.}{JUNG et al.}{2021}
+{JUNG, W. et al. Accelerating fully homomorphic encryption through
+  architecture-centric analysis and optimization.
+\emph{IEEE Access}, IEEE, v.~9, p. 98772--98789, 2021.}
+
+\bibitem[Kim, Cheon e Yeo 2025]{kim2025overmodraise}
+\abntrefinfo{Kim, Cheon e Yeo}{KIM; CHEON; YEO}{2025}
+{KIM, J.; CHEON, J.~H.; YEO, Y. Overmodraise: Reducing modulus consumption of
+  ckks bootstrapping.
+\emph{Cryptology ePrint Archive}, 2025.}
+
+\bibitem[Kim et al. 2023]{kim2023sharp}
+\abntrefinfo{Kim et al.}{KIM et al.}{2023}
+{KIM, J. et al. Sharp: A short-word hierarchical accelerator for robust and
+  practical fully homomorphic encryption. In:  \emph{Proceedings of the 50th
+  Annual International Symposium on Computer Architecture}. [S.l.: s.n.], 2023.
+  p. 1--15.}
+
+\bibitem[Kim et al. 2022]{kim2022ark}
+\abntrefinfo{Kim et al.}{KIM et al.}{2022a}
+{KIM, J. et al. Ark: Fully homomorphic encryption accelerator with runtime data
+  generation and inter-operation key reuse. In:  IEEE. \emph{2022 55th IEEE/ACM
+  International Symposium on Microarchitecture (MICRO)}. [S.l.], 2022. p.
+  1237--1254.}
+
+\bibitem[Kim et al. 2022]{kim2022evalround}
+\abntrefinfo{Kim et al.}{KIM et al.}{2022b}
+{KIM, S. et al. Evalround algorithm in ckks bootstrapping. In:  SPRINGER.
+  \emph{International Conference on the Theory and Application of Cryptology
+  and Information Security}. [S.l.], 2022. p. 161--187.}
+
+\bibitem[Krieger et al. 2024]{krieger2024aloha}
+\abntrefinfo{Krieger et al.}{KRIEGER et al.}{2024}
+{KRIEGER, F. et al. Aloha-he: A low-area hardware accelerator for client-side
+  operations in homomorphic encryption. In:  IEEE. \emph{2024 Design,
+  Automation \& Test in Europe Conference \& Exhibition (DATE)}. [S.l.], 2024.
+  p.~1--6.}
+
+\bibitem[Martin et al. 2025]{martin2025hydia}
+\abntrefinfo{Martin et al.}{MARTIN et al.}{2025}
+{MARTIN, S. et al. {HyDia: FHE-based facial matching with hybrid approximations
+  and diagonalization}.
+\emph{Proceedings on Privacy Enhancing Technologies}, 2025.}
+
+\bibitem[Martins, Sousa e Mariano 2017]{martins2017survey}
+\abntrefinfo{Martins, Sousa e Mariano}{MARTINS; SOUSA; MARIANO}{2017}
+{MARTINS, P.; SOUSA, L.; MARIANO, A. A survey on fully homomorphic encryption:
+  An engineering perspective.
+\emph{ACM Computing Surveys (CSUR)}, ACM New York, NY, USA, v.~50, n.~6, p.
+  1--33, 2017.}
+
+\bibitem[{M}icrosoft {SEAL} (release 4.4) 2026]{sealcrypto}
+\abntrefinfo{{M}icrosoft\ldots}{{M}ICROSOFT\ldots}{2026}
+{{M}ICROSOFT {SEAL} (release 4.4). 2026.
+  \url{https://github.com/Microsoft/SEAL}.
+Microsoft Research, Redmond, WA.}
+
+\bibitem[OpenMP Architecture Review Board 2024]{openmp}
+\abntrefinfo{OpenMP Architecture Review Board}{OPENMP ARCHITECTURE REVIEW
+  BOARD}{2024}
+{OPENMP ARCHITECTURE REVIEW BOARD. \emph{{OpenMP Application Programming
+  Interface}}.
+[S.l.], 2024. Version 6.0. Dispon{\'\i}vel em:
+  \url{https://www.openmp.org/specifications/}.}
+
+\bibitem[Plantard 2021]{plantard2021efficient}
+\abntrefinfo{Plantard}{PLANTARD}{2021}
+{PLANTARD, T. {Efficient Word Size Modular Arithmetic}.
+\emph{IEEE Transactions on Emerging Topics in Computing}, IEEE, v.~9, n.~3, p.
+  1506--1518, 2021.}
+
+\bibitem[Putra et al. 2023]{putra2023strix}
+\abntrefinfo{Putra et al.}{PUTRA et al.}{2023}
+{PUTRA, A. et al. Strix: An end-to-end streaming architecture with two-level
+  ciphertext batching for fully homomorphic encryption with programmable
+  bootstrapping. In:  \emph{Proceedings of the 56th Annual IEEE/ACM
+  international symposium on microarchitecture}. [S.l.: s.n.], 2023. p.
+  1319--1331.}
+
+\bibitem[Rabin 1980]{Rabin1980}
+\abntrefinfo{Rabin}{RABIN}{1980}
+{RABIN, M.~O. Probabilistic algorithm for testing primality.
+\emph{Journal of Number Theory}, v.~12, n.~1, p. 128--138, 1980.}
+
+\bibitem[Stallings 2014]{stallings2014network}
+\abntrefinfo{Stallings}{STALLINGS}{2014}
+{STALLINGS, W. \emph{{Network Security Essentials: Applications and
+  Standards}}. [S.l.]: Pearson, 2014.}
+
+\bibitem[Sung et al. 2025]{sung2025evalround+}
+\abntrefinfo{Sung et al.}{SUNG et al.}{2025}
+{SUNG, H. et al. Evalround+ bootstrapping and its rigorous analysis for ckks
+  scheme.
+\emph{IEEE Access}, IEEE, 2025.}
+
+\bibitem[{U.S. Department of Homeland Security} 2024]{dhs_safeguarding_pii}
+\abntrefinfo{{U.S. Department of Homeland Security}}{{U.S. Department of
+  Homeland Security}}{2024}
+{{U.S. Department of Homeland Security}. \emph{{Handbook for Safeguarding
+  Sensitive Personally Identifiable Information (PII)}}.
+[S.l.], 2024. Revision 3. Dispon{\'\i}vel em:
+  \url{https://www.dhs.gov/sites/default/files/2024-03/17\_1204\_priv\_handbooksafeguardingsensitivepii\_rev3\_047-01-007.pdf}.}
+
+\bibitem[Wang et al. 2024]{wang2024compact}
+\abntrefinfo{Wang et al.}{WANG et al.}{2024}
+{WANG, J. et al. A compact and efficient hardware accelerator for rns-ckks
+  en/decoding and en/decryption.
+\emph{IEEE Transactions on Circuits and Systems II: Express Briefs}, IEEE,
+  v.~72, n.~1, p. 243--247, 2024.}
+
+\bibitem[Wang et al. 2025]{wang2025chameleon}
+\abntrefinfo{Wang et al.}{WANG et al.}{2025}
+{WANG, Z. et al. Chameleon: An efficient fhe scheme switching acceleration on
+  gpus.
+\emph{IEEE Transactions on Parallel and Distributed Systems}, IEEE, 2025.}
+
+\bibitem[Wang et al. 2023]{wang2023he}
+\abntrefinfo{Wang et al.}{WANG et al.}{2023}
+{WANG, Z. et al. He-booster: An efficient polynomial arithmetic acceleration on
+  gpus for fully homomorphic encryption.
+\emph{IEEE Transactions on Parallel and Distributed Systems}, IEEE, v.~34,
+  n.~4, p. 1067--1081, 2023.}
+
+\bibitem[Yan et al. 2026]{yan2026faster}
+\abntrefinfo{Yan et al.}{YAN et al.}{2026}
+{YAN, L. et al. Faster bootstrapping for ckks with less modulus consumption.
+  In:  SPRINGER. \emph{IACR International Conference on Public-Key
+  Cryptography}. [S.l.], 2026. p. 335--366.}
+
+\bibitem[Yune et al. 2025]{yune2025abc}
+\abntrefinfo{Yune et al.}{YUNE et al.}{2025}
+{YUNE, S. et al. Abc-fhe: A resource-efficient accelerator enabling
+  bootstrappable parameters for client-side fully homomorphic encryption. In:
+  IEEE. \emph{2025 62nd ACM/IEEE Design Automation Conference (DAC)}. [S.l.],
+  2025. p.~1--7.}
+
+\end{thebibliography}

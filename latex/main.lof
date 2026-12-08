@@ -1,0 +1,11 @@
+\babel@toc {brazil}{}\relax 
+\babel@toc {english}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces HE Overview}}{26}{figure.2.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces CKKS Client-Side Overview}}{28}{figure.2.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces CT-NTT and GS-INTT for the vector $a$ with 8 elements.}}{30}{figure.2.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces AES-CTR Mode.}}{40}{figure.2.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces AES Round-Key Generation $f$ from the previous round-key $a$ using ARM NEON instructions. $RC_j = \text {RCon}[i/N_k]$. $S$: Application of \textbf {SubBytes}.}}{55}{figure.5.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Stage-merging strategy for the scalar CT-NTT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stages 2--4 are merged using an interleaved access pattern, whereas stages 5--8 are merged using a blocked access pattern.}}{59}{figure.5.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Stage-merging strategy for the vector GD-IDFT with $n=256$. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Stage 1 and Stages 2--4 are merged using a mixed interleaved-blocked access pattern, whereas stages 5--8 are merged using a blocked access pattern.}}{62}{figure.5.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Multi-Core Stage-merging strategy for the vector GD-IDFT with $n=256$ and two threads. Elements belonging to the same block are loaded into registers and processed within the same inner-loop iteration. Elements processed by the same thread are enclosed within the same rectangle with rounded corners. Thread 0 and Thread 1 are respectively represented by the blue and red colors. Synchronizations are highlight in yellow between merged stages.}}{67}{figure.5.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Multi-Thread Execution Speedup for N=$2^{15}$ and L=16}}{70}{figure.5.9}%

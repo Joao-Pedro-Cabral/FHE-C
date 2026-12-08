@@ -1,0 +1,6 @@
+\babel@toc {brazil}{}\relax 
+\babel@toc {english}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Speedup of the optimized primitives over the baseline.}}{69}{table.5.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Speedup of the optimized CKKS operations over the baseline.}}{71}{table.5.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Speedup of the optimized CKKS operations over OpenFHE for $8$ threads.}}{72}{table.5.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Maximum RAM usage (in MB) per CKKS parametrization and code version.}}{73}{table.5.4}%
