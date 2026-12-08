@@ -63,6 +63,75 @@ The ARM configuration uses:
 - ARMv8.2-A
 - SIMD and cryptographic instruction extensions
 
+
+---
+
+## CKKS Data Representation
+
+The CKKS implementation uses three related representations: a complex slot
+vector, an encoded plaintext polynomial, and an RLWE ciphertext. The main
+interfaces and structures are defined in `src/ckks.h`, `src/vector.h`,
+`src/poly.h`, `src/ciphertext.h`, and `src/rlwe.h`.
+
+### Slot vector (`vec_t`)
+
+A slot vector is represented by `vec_t` (`src/vector.h`), which contains two
+arrays of `double` values:
+
+- `rel`: real parts of the slots.
+- `img`: imaginary parts of the slots.
+
+Together, these arrays represent a vector of complex values. The configured
+slot count is `params.n2` (`ckks_params_t` in `src/ckks.h`). CKKS uses the
+canonical embedding to map these complex slots to a polynomial; the
+implementation performs this mapping with an inverse FFT during encoding and
+an FFT during decoding.
+
+### Plaintext (`poly_t`)
+
+A plaintext is represented by `poly_t`, defined in `src/poly.h` as an
+`int64_t` array containing `N` polynomial coefficients. It represents an
+encoded message in the polynomial ring modulo the scheme's cyclotomic
+polynomial.
+
+`ckks_encode` converts a slot vector into this polynomial in two steps:
+
+1. Apply the inverse FFT to the complex slot vector.
+2. Scale the result by the CKKS scale factor (Delta) and convert it into the
+   polynomial coefficient representation.
+
+The scale used by the encoder is taken from the RNS parameters at the
+level 0. `ckks_decode` performs the corresponding coefficient-to-vector
+conversion using the scale for the ciphertext's current level, followed by an
+FFT. Therefore, the plaintext polynomial stores the scaled, encoded message,
+not the original floating-point slot values.
+
+### Ciphertext (`ciphertext_t` / `rlwe_t`)
+
+A CKKS ciphertext is represented by `ciphertext_t` (`src/ciphertext.h`). It
+contains:
+
+- `ab`: an `rlwe_t` holding the two ciphertext components.
+- `level`: the current modulus-chain level.
+
+The RLWE structure (`src/rlwe.h`) stores the components in `ab.a` and
+`ab.b`. Each component is an `rns_t`: an array of `N`-coefficient polynomials,
+one polynomial for each active RNS modulus. In other words, the ciphertext
+contains two RNS polynomial components, conventionally written as
+`(A, B)`.
+
+**Important storage detail: ciphertext polynomial A (`ab.a`) is stored in
+the Montgomery format.** The components are maintained in the NTT/RNS
+representation used by the implementation's polynomial arithmetic; the
+Montgomery representation is part of the internal coefficient representation
+and should be respected when inspecting or manipulating the raw `A` data.
+
+At a high level, decryption combines the two components with the secret key
+and converts the result back from the NTT representation to recover the
+scaled plaintext polynomial (plus the CKKS encryption error). The relevant
+implementation is `rlwe_plaintext_encrypt` / `rlwe_plaintext_decrypt` in
+`src/rlwe.c`.
+
 ---
 
 ## Getting Started
