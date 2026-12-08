@@ -1,11 +1,13 @@
-%!TEX root=main.tex
-\chapter{Considerações Finais} \label{cap:consideracoes}
+\chapter{Final Considerations} \label{cap:consideracoes}
 
-\section{Conclusões do Projeto de Formatura}
-Apresentar o balanço do trabalho: resultados atingidos e não atingidos, com justificativas.
+\section{Project Conclusions}
 
-\section{Contribuições}
-Apresentar as contribuições do trabalho, ressaltando o que foi efetivamente da autoria da equipe.
+The developed project successfully fulfilled all the specified requirements. Regarding the functional requirements, all client-side operations (FR1--FR4) were implemented and integrated with the server (FR5), with the correctness of the computations verified to ensure that both entities correctly adhere to the protocol. Regarding the non-functional requirements, all secret data is processed in constant time, mitigating the risk of timing attacks (NFR1). The targeted 128-bit computational security level (NFR2) is maintained through the dynamic selection of $n$ based on the moduli chain and the use of a 128-bit random seed for the pseudorandom number generator. Regarding computational efficiency (NFR3), the proposed implementation achieves speedups of up to $300\times$ over the baseline by leveraging architecture-specific optimizations, however for key generation methods thar rely on gadget decomposition the proposed solution performs worst than the state of the art. Even though, the overall result is positive because key generation operations are usually used once per device, while encryption and decryption is employed for each sensitive data transmission. Finally, modularity (NFR4) is addressed through the documentation of the codebase and developer interface, facilitating its understanding and extensibility.
 
-\section{Perspectivas de Continuidade}
-Descrever os trabalhos que podem ser realizados como continuação do projeto de formatura.
+\section{Contributions}
+
+The main contribution of this work is the development of an open-source implementation of the CKKS FHE scheme in C, incorporating several performance optimizations tailored to the underlying architecture, the Orange Pi 4 Pro. These optimizations leverage architecture-specific capabilities, including hardware-accelerated AES instructions, vector execution, and multi-core parallelism, resulting in substantial performance improvements over the baseline implementation.
+
+\section{Future Work}
+
+Future work can be pursued along three main directions. The first is to adapt and optimize the client-side operations for other architectures and evaluate how differences in architectural features affect performance, thereby enabling a comparative analysis of the impact of hardware characteristics on the efficiency of CKKS operations. The second direction is to complete the implementation of the server-side operations, particularly bootstrapping, and subsequently investigate further optimizations targeting server-side computational workloads. The third consists of an in-depth analysis of OpenFHE's CKKS implementation to understand why its auxiliary key generation outperforms ours.

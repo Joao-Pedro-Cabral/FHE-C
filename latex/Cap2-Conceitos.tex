@@ -1,7 +1,6 @@
-%!TEX root=main.tex
 \chapter{Background} \label{cap:conceitos}
 
-This chapter provides an overview on fully homomorphic encryption, on CKKS, with a particular focus on its client-side operations and a brief discussion of the server-side operations. It also introduces the more relevant architectural features of the ARMv8 platform and the OpenMP~\cite{openmp} programming model used throughout this work.
+This chapter provides an overview on fully homomorphic encryption and on CKKS with a particular focus on its client-side operations and a brief discussion of the server-side operations. It also introduces the more relevant architectural features of the ARMv8.2-A platform and the OpenMP programming model used throughout this work.
 
 \section{Fully Homomorphic Encryption}
 
@@ -22,9 +21,9 @@ Furthermore, HE schemes can be classified into three subcategories: Partially Ho
 
 CKKS~\cite{cheon2017homomorphic} is an approximate  fully homomorphic encryption scheme designed to support arithmetic operations on vectors of complex numbers. Due to its approximate nature, the decrypted result may differ from the exact value, with the approximation error depending on the operations performed on the ciphertexts. This error can be bounded and controlled to ensure that the decrypted result remains within an acceptable range of the expected value. When properly managed, such approximation errors are generally acceptable in many applications involving real or complex numbers, as these applications often tolerate small numerical deviations. Furthermore, these deviations are consistent with the numerical imprecision inherent in the finite-precision representation of real numbers in computers.
 
-Given a vector of complex numbers, referred to as a \emph{slot vector}, CKKS encodes them into a vector of integer values and encrypts this second vector into a ciphertext. Homomorphic operations can then be performed directly on the ciphertext of integer numbers, without decrypting it. After decryption and decoding, the resulting slot vector approximately corresponds to the result that would have been obtained by performing the same operations directly on the original complex-valued vectors.
+Given a vector of complex numbers, referred to as a \emph{slot vector}, CKKS encodes them into a vector of integer values and encrypts this second vector (plaintext) into a ciphertext. Homomorphic operations can then be performed directly on the ciphertext of integer numbers, without decrypting it. After decryption and decoding, the resulting slot vector approximately corresponds to the result that would have been obtained by performing the same operations directly on the original complex-valued vectors.
 
-The operations involved in CKKS can be broadly divided into client-side and server-side operations. The client-side operations include parameter generation, key generation, encode, encryption, decode, and decryption. The server-side operations include ciphertext-ciphertext arithmetic (addition and multiplication), ciphertext-plaintext arithmetic (addition and multiplication), ciphertext rotation, and bootstrapping. While this work primarily focuses on the implementation and optimization of the client-side operations, the main server-side operations - less bootstraping - are also implemented to enable complete end-to-end execution between the client and server.
+The operations involved in CKKS can be broadly divided into client-side and server-side operations. The client-side operations include context generation, keys generation, encode, encryption, decode, and decryption. The server-side operations include ciphertext-ciphertext arithmetic (addition and multiplication), ciphertext-plaintext arithmetic (addition and multiplication), ciphertext rotation, ciphertext conjugation, ciphertext encryption with public key and bootstrapping. While this work primarily focuses on the implementation and optimization of the client-side operations, the main server-side operations - less bootstraping - are also implemented to enable complete end-to-end execution between the client and server.
 
 \subsection{Overview}
 
@@ -45,7 +44,7 @@ In particular, ciphertext multiplication significatly increases the noise. To co
 
 Once the available levels have been exhausted, further multiplications cannot be performed while maintaining the required precision and security properties. To support computations with a greater multiplicative depth, CKKS provides a bootstrapping procedure that refreshes the ciphertext by homomorphically reducing its accumulated noise and restoring its available computation levels~\cite{cheon2018bootstrapping}.
 
-Therefore, the responsibilities of the client application include configuring the CKKS parameters, generating the required keys, encoding and encrypting the user's input slot vectors, and decrypting and decoding the results returned by the server. The server, in turn, performs the desired computations in the homommorphic domain.
+Therefore, the responsibilities of the client application include generating the CKKS context, the required keys, encoding and encrypting the user's input slot vectors, and decrypting and decoding the results returned by the server. The server, in turn, performs the desired computations in the homommorphic domain.
 
 \subsubsection{RNS Construction}
 
@@ -55,7 +54,7 @@ Therefore, to solve this problem another construction for the moduli $Q$ is prop
 
 One major drawback of this technique is that division is more complicated than element-wise addition and multiplication. The general approach is to reconstruct the integer represented by the residues modulo \(Q\) and then perform the division using arbitrary-precision arithmetic, which is computationally expensive. Fortunately, in our setting, we are interested in only two special cases in which division can be implemented much more efficiently.
 
-First, when the divisor \(Y\) is coprime to \(Q\), i.e., \(\gcd(Y,Q)=1\), division can be implemented as element-wise multiplication by the modular inverse of \(Y\) modulo each residue modulus \(q_i\), namely \(Y_i^{-1} \bmod q_i\). Second, when \(Y=q_t\) for some \(t\), where \(q_t\) is one of the moduli dividing \(Q\), each residue can be computed by subtracting the corresponding residue from the modulus \(q_t\) and then multiplying by \(Y_i^{-1} \bmod q_i\).
+First, when the divisor \(Y\) is coprime to \(Q\), i.e., \(\gcd(Y,Q)=1\), division can be implemented as element-wise multiplication by the modular inverse of \(Y\) modulo each residue modulus \(q_i\), namely \(Y_i^{-1} \bmod q_i\). Second, when \(Y=q_t\) for some \(t\), where \(q_t\) is one of the moduli dividing \(Q\), each residue can be computed by subtracting the corresponding residue from the modulus \(q_t\) and then multiplying by \(Y_i^{-1} \bmod q_i\), which is called modulus switching.
 
 \subsubsection{Polynomial Operations}
 \label{ckks:ops}
@@ -150,17 +149,17 @@ Furthermore, the IDFT operates on the slot vector in natural order, unlike the I
 \subsection{Client-Side Operations}
 \label{ckks:client}
 
-This subsection describes the main client-side operations of CKKS: parameter generation, key generation, encode, decode, encryption, and decryption. Key generation is presented last, as it involves more complex operations than the other procedures.
+This subsection describes the main client-side operations of CKKS: context generation, keys generation, encode, decode, encryption, and decryption. Keys generation is presented last, as it involves more complex operations than the other procedures.
 
-\subsubsection{Parameter Generation}
+\subsubsection{Context Generation}
 
-The client application should provide an interface for configuring the CKKS parameters according to two scenarios: minimum and complete. In the complete scenario, the user specifies all the parameters: the slot vector size $n'$, the scale factor $\Delta$, the multiplicative depth $L$, the polynomial degree $n$, and the modulus chain $q_0, q_1, \ldots, q_L$. In the minimum scenario, the user specifies only the slot vector size $n'$, the scale factor $\Delta$, the multiplicative depth $L$, and the bit length of the initial modulus, $\lfloor \log_2 q_0 \rfloor$, while the remaining parameters ($n$ and the modulus chain) are computed by the application.
+The client application should provide an interface for configuring the CKKS context according to two scenarios: minimum and complete. In the complete scenario, the user specifies all the parameters: the slot vector size $n'$, the scale factor $\Delta$, the multiplicative depth $L$, the polynomial degree $n$, and the modulus chain $q_0, q_1, \ldots, q_L$. In the minimum scenario, the user specifies only the slot vector size $n'$, the scale factor $\Delta$, the multiplicative depth $L$, and the bit length of the initial modulus, $\lfloor \log_2 q_0 \rfloor$, while the remaining parameters ($n$ and the modulus chain) are computed by the application.
 
-Furthermore, in both scenarios the applicaton is responsible by computing the primitive roots of $\mathbb{C}^{\frac{n'}{2}}$ and $\mathbb{Z}_Q[X]/(X^n+1)$ for the following DFT and NTT operations, respectively.
+Furthermore, in both scenarios the applicaton is responsible by computing the primitive roots of $\mathbb{C}^{\frac{n'}{2}}$ and $\mathbb{Z}_Q[X]/(X^n+1)$ for the following DFT and NTT operations, respectively. Moreover, the application compute the round keys required by AES from Section~\ref{back::aes}.
 
 \subsubsection{Encode}
 
-The encoding procedure transforms the input vector of slots $v$ into the plaintext polynomial $\Delta M$. First, it applies the IDFT to $v$ and maps the real and imaginary components of the output vector to the lower and upper halves of the vector $m' \in \mathbb{R}^{n'}$. Each coefficient $m'_i$ is then multiplied by the scaling factor $\Delta$, and the result is rounded to the nearest integer to obtain the corresponding coefficient of $\Delta M' \in \mathbb{Z_Q}[X]/(X^{n'}+1)$. In particular, $\Delta$ must be chosen such that $-\frac{q_0}{2} < \Delta m'_i < \frac{q_0}{2}$ for all $i$, ensuring that the scaled coefficients remain within the desired range. Finally, $\Delta M$ is obtained as $\Delta M_i = \Delta M'_{in/n'}$, if $(n/n')|i$, otherwise $\Delta M_i = 0$.
+The encoding procedure transforms the input vector of slots $v$ into the plaintext polynomial $\Delta M$. First, it applies the IDFT to $v$ and maps the real and imaginary components of the output vector to the lower and upper halves of the vector $m' \in \mathbb{R}^{n'}$. Each coefficient $m'_i$ is then multiplied by the scaling factor $\Delta$, and the result is rounded to the nearest integer to obtain the corresponding coefficient of $\Delta M' \in \mathbb{Z_Q}[X]/(X^{n'}+1)$. In particular, $\Delta$ must be chosen such that $-\frac{q_0}{2} < \Delta m'_i < \frac{q_0}{2}$ for all $i$, ensuring that the scaled coefficients remain within the desired range. Finally, the plaintext $\Delta M$ is obtained as $\Delta M_i = \Delta M'_{in/n'}$, if $(n/n')|i$, otherwise $\Delta M_i = 0$.
 
 \subsubsection{Encryption}
 \label{ckks:encrypt}
@@ -172,9 +171,11 @@ After encoding, the plaintext must be protected with the RLWE construction, whic
 
 \paragraph{Polynomial Sampling}
 
-The coefficients of $S$ are uniformly sampled from the ternary distribution $\{-1,0,1\}$, while the coefficients of $E$ are sampled from a centered binomial distribution and the polynomial $A$ is sampled uniformly from $\mathbb{Z}_Q$. In the original mathematical construction of $E$ are sampled from a discrete gaussian sampling. However, discrete Gaussian sampling is well known to be computationally expensive and can introduce quantization issues. A common alternative is therefore to use a centered binomial distribution which can provide the same security properties when its variance is at least as large as that of the corresponding Gaussian distribution. For CKKS, a centered binomial distribution with parameter $k \geq 21$, whose sampling set is $\{-k,\ldots,k\}$, provides sufficient variance. Moreover, $E$ must satisfy the following inequality: $|E|_{\infty}<\frac{\Delta}{2}$, where $|\cdot|_{\infty}$ denotes the infinity norm.
+The coefficients of $S$ are uniformly sampled from the ternary distribution $\{-1,0,1\}$, while the coefficients of $E$ are sampled from a centered binomial distribution and the polynomial $A$ is sampled uniformly from $\mathbb{Z}_Q$. In the original mathematical construction of $E$ are sampled from a discrete gaussian sampling. However, discrete Gaussian sampling ($\frac{1}{\sqrt{2\pi}}e^{-\frac{x^2}{2}}$) is well known to be computationally expensive and can introduce quantization issues. A common alternative is therefore to use a centered binomial distribution
 
-Another implementation challenge is how to perform these samplings efficiently. A common approach is to start from a small true random seed and use an Extendable-Output Function (XOF) to generate a pseudorandom byte stream, which is then processed to obtain samples from the desired distribution. An XOF is a cryptographic primitive that, given a seed, can produce a pseudorandom output of arbitrary length~\cite{stallings2014network}.
+($\sum_{i=1}^{k}(b_i-b'_i)$) which can provide the same security properties when its variance is at least as large as that of the corresponding Gaussian distribution. For CKKS, a centered binomial distribution with parameter $k \geq 21$, whose sampling set is $\{-k,\ldots,k\}$, provides sufficient variance. Moreover, $E$ must satisfy the following inequality: $|E|_{\infty}<\frac{\Delta}{2}$, where $|\cdot|_{\infty}$ denotes the infinity norm.
+
+Another implementation challenge is how to perform these samplings efficiently. A common approach is to start from a small true random seed and use an Extendable-Output Function (XOF); a cryptographic primitive that, given a seed, can produce a pseudorandom output of arbitrary length~\cite{stallings2014network}; to generate a pseudorandom byte stream, which is then processed to obtain samples from the desired distribution.
 
 \subsubsection{Decryption}
 \label{ckks:decrypt}
@@ -190,27 +191,37 @@ The decoding procedure divides the resulting polynomial by the scale factor $\De
 
 \subsubsection{Keys Generation}
 
-The first step is to uniformly sample the secret key $S$ from the distribtuion $\{-1, 0, 1\}$, then store it in the \textbf{doubleCRT} representation to accelerate the following the encryption and decryption procedures. 
+The first key to be generated is the secret key $S$, which is uniformly sampled from the distribtuion $\{-1, 0, 1\}$ and stored in the \textbf{doubleCRT} representation to accelerate the following the encryption and decryption procedures.
 
 %Moreover, in multiple scenarios we need to sample random values respecting certain properties, such as ternary and binomial distributions. An efficient way to perform this task is first sample a random value, which is normally slow and then generate a pseudorandom sequence with the desired size (which An XOF is a cryptographic primitive that, given a seed, can produce a pseudorandom output of arbitrary length.
 
-Some server-side operations, however, require computations involving transformations of the secret key in the ciphertext domain. More specifically, given a polynomial $Z$, these operations may require the server to evaluate expressions of the form $ZT(S)$, where $T(S)$ denotes a transformation of the secret key, such as $S^{-1}$, $S^{5^2}$, or $S^2$. Since the server must not have direct access to the secret key, as this would compromise the security of the scheme, the client provides the server with an encrypted representation that enables these computations without revealing $T(S)$.
+Moreover, some server-side operations require computations involving transformations of the secret key in the ciphertext domain. More specifically, given a polynomial $Z$, these operations may require the server to evaluate expressions of the form $ZT(S)$, where $T(S)$ denotes a transformation of the secret key, such as $S^{-1}$, $S^{5^2}$, or $S^2$. Since the server must not have direct access to the secret key, as this would compromise the security of the scheme, the client provides the server with an encrypted representation that enables these computations without revealing $T(S)$.
 
-Before explaining how the client can provide such information, three operations must first be defined: $\text{ModDown}(b)$, $\text{ModUp}(b)$ and \text{DecompMult}(a, b).
+Before explaining how the client can provide such information, four operations must first be defined: $\text{ModDown}(b)$, $\text{ModUp}(b)$ and \text{GadgetDecomp}$(a)_S$, \text{DecompMult}$(a, b)_S$ and \text{HDecompMult}$(a, b)_S$.
 
 $\text{ModDown}(b)$ reduces the modulus of the polynomial $b$ from $Q' = q_0q_1\ldots q_l$ to $Q''=q_0q_1\ldots q_{l-1}$, for $l>1$, such that the RNS representation $b=(b_0,b_1,\ldots,b_l)$ becomes $(b'_0, b'_1, \ldots, b'_l)$, where $b'_i=q_l^{-1}(b_i - b_l) \bmod q_i$, for $0 \leq i < l$.
 
-Conversely, the $\text{ModUp}(b)$ operation extends the modulus of $b$ from $Q'=q_0q_1\cdots q_l$ to $Q''=q_0q_1\cdots q_lp_0p_1\cdots p_k$, where $k\geq0$. The additional residues modulo $p_0,p_1,\ldots,p_k$ are computed directly from the existing RNS representation, without explicitly reconstructing the polynomial modulo $Q'$.
-
-The gadget decomposition method (DecompMult) allows an entity to operate over the secret key without disclosering it, as shown below:
+Conversely, the $\text{ModUp}(b)$ operation extends the modulus of $b$ from $Q'=q_0q_1\cdots q_l$ to $Q''=q_0q_1\cdots q_lp_0p_1\cdots p_k$, where $k\geq0$. The additional residues modulo $p_0,p_1,\ldots,p_k$ are computed directly from the existing RNS representation, without explicitly reconstructing the polynomial modulo $Q'$ using this formula:
 
 \begin{equation*}
-    \text{RLWE}(ZT(S))_S = \text{DecompMult}(Z, T(S))_S = \sum_{i=0}^LZ_i\text{RLWE}_S\left(T(S)\frac{Q}{q_i}\left( \frac{q_i}{Q} \bmod q_i \right)\right)
+b_{l+t} = \left( \sum_{i=0}^l\left(b_i\frac{Q'}{q_i} \bmod q_i \right) \left(\frac{Q'}{q_i} \right)^{-1} \bmod Q' \right) \bmod p_t, 0 \leq t < k
 \end{equation*}
 
-Where $Z_i$ denotes the $i$-th RNS residue of $Z$ and $\text{RLWE}_S\left(T(S)\frac{Q}{q_i}\left( \frac{q_i}{Q} \bmod q_i \right)\right)$ is the $i$-th gadget decomposition of $T(S)$. Consequently, for each secret key transformation required by a server-side operation, the client generates the corresponding gadge decomposition and provides it to the server. The server can then use these decompositions to compute the multiplication without directly accessing the secret information.
+The gadget decomposition (\text{GadgetDecomp}$(Z)_S$) of the polynomial $Z$ over the secret key $S$ is defined as:
 
-However, the noise introduced by $\text{DecompMult}$ alone is often too large for practical use in several scenarios. To mitigate this issue, the hybrid gadget decomposition method ($\text{HDecompMult}$) is commonly employed~\cite{han2020better}, as defined below:
+\begin{equation*}
+    \text{GadgetDecomp}(Z)_S = \text{RLWE}_S\left(Z\frac{Q}{q_i}\left( \left(\frac{Q}{q_i}\right)^{-1} \bmod q_i \right)\right)
+\end{equation*}
+
+Based on the gadget decomposition method, the decompose multiplication (DecompMult) allows an entity to operate over the secret key without disclosering it, as shown below:
+
+\begin{equation*}
+    \text{RLWE}(ZT(S))_S = \text{DecompMult}(Z, T(S))_S = \langle Z, \text{GadgetDecomp}(Z)_S\rangle
+\end{equation*}
+
+Where $\langle \cdot \rangle$ denots the inner-product between the $i$-th RNS residue of $Z$ and the $i$-th gadget decomposition of $T(S)$. Consequently, for each secret key transformation required by a server-side operation, the client generates the corresponding gadge decomposition and provides it to the server. The server can then use these decompositions to compute the multiplication without directly accessing the secret information.
+
+However, the noise introduced by $\text{DecompMult}(a,b)_S$ alone is often too large for practical use in several scenarios. To mitigate this issue, the hybrid decomposed multiplication method ($\text{HDecompMult}(a,b)_S$) is commonly employed~\cite{han2020better}, as defined below:
 
 \begin{equation*}
     \text{RLWE}(ZT(S))_S = \text{HDecompMult}(Z, T(S))_S = \text{ModDown}(\text{DecompMult}(\text{ModUp}(Z), T(S))_S).
@@ -218,7 +229,7 @@ However, the noise introduced by $\text{DecompMult}$ alone is often too large fo
 
 By combining $\text{ModUp}$ and $\text{ModDown}$ with $\text{DecompMult}$, the resulting noise can be significantly reduced. However, this approach introduces additional requirements: the transformation $T(S)$ must be computed in advance and transmitted over the extended modulus $QP$. Furthermore, the parameter $N$ must be selected based on the modulus $QP$ rather than $Q$, potentially requiring a larger value.
 
-This mechanism is particularly important for constructing the evaluation keys required by several homomorphic operations. Specifically, ciphertext-ciphertext multiplication requires the evaluation of $S^2$ and the corresponding relinearization key; ciphertext conjugation requires $S^{-1}$ and the conjugation key; and ciphertext rotation requires the transformations $S^1,S^2,\ldots,S^{n/2}$ and their corresponding rotation keys.
+This mechanism is particularly important for constructing the evaluation keys required by several homomorphic operations. Specifically, ciphertext-ciphertext multiplication requires the evaluation of $S^2$ and the corresponding relinearization key; ciphertext conjugation requires $S^{-1}$ and the conjugation key; and ciphertext inner-product rotation requires the transformations $S^1,S^2,\ldots,S^{n/2}$ and their corresponding rotation keys.
 
 Finally, the public key, which enables the server to generate new ciphertexts without directly accessing the secret key, is constructed by encrypting the plaintext zero.
 
@@ -243,6 +254,7 @@ Using these primitives, given two ciphertexts $c_1 = (A^{(1)}, B^{(1)})$ and $c_
 \end{itemize}
 
 \section{AES}
+\label{back::aes}
 
 As discussed in the previous section, several polynomials, namely \(S\), \(A\), and \(E\), must be sampled from specific probability distributions. Since directly generating samples from these distributions can be computationally challenging, a common approach is to first generate a uniformly distributed sequence of bytes and then map these bytes to elements of the desired distributions. This sequence can be obtained using a pseudorandom number generator or a cryptographic primitive such as an extendable-output function (XOF), which expands a short input into an arbitrarily long pseudorandom byte sequence. In this work, the Advanced Encryption Standard (AES) operating in Counter (CTR) mode is used to generate this sequence. This choice is motivated by the availability of dedicated hardware acceleration for AES on the target architecture, which can significantly improve performance.
 
@@ -289,11 +301,11 @@ Counter mode (CTR) is a mode of operation that uses AES as a pseudorandom keystr
 
 When used as a pseudorandom byte generator, AES-CTR requires careful management of the key and counter values. In particular, counter blocks must never repeat under the same key, as reuse would produce identical keystream blocks and could compromise security. %Under these conditions, AES-CTR provides an efficient means of generating pseudorandom byte sequences for cryptographic applications, including sampling the polynomial coefficients required by lattice-based encryption schemes.
 
-Since each counter block can be encrypted independently, CTR mode supports parallel processing, making it particularly suitable for architectures with dedicated vector AES instructions, such as our ARM Cortex-A55. %Furthermore, generating pseudorandom bytes does not require padding, as the output can be truncated to the desired length.
+Since each counter block can be encrypted independently, CTR mode supports parallel processing, making it particularly suitable for architectures with dedicated vector AES instructions, such as the target architecture. %Furthermore, generating pseudorandom bytes does not require padding, as the output can be truncated to the desired length.
 
-\section{ARMv8}
+\section{ARMv8.2-A}
 
-ARMv8~\cite{arm2023cortexa55} is a 64-bit architecture profile of the Arm architecture designed to support high-performance, general-purpose computing across a wide range of devices, from mobile and embedded systems to servers and high-performance computing platforms. It extends the earlier ARM architecture with the AArch64 execution state, providing a 64-bit instruction set, a larger address space, and improved support for modern operating systems and applications, while retaining compatibility with the 32-bit AArch32 execution state. In addition to the core instruction set, ARMv8 defines features for memory management, exception handling, virtualization, and security, providing the architectural foundation for modern Arm-based processors. The ARMv8 provide 32 128-bit Single-Instruction Multiple-Data (SIMD) registers through the ARM NEON extension, as well as optional dedicated cryptographic instructions for accelerating AES.
+ARMv8.2-A~\cite{arm2023cortexa55} is a 64-bit architecture profile of the Arm architecture designed to support high-performance, general-purpose computing across a wide range of devices, from mobile and embedded systems to servers and high-performance computing platforms. It extends the earlier ARM architecture with the AArch64 execution state, providing a 64-bit instruction set, a larger address space, and improved support for modern operating systems and applications, while retaining compatibility with the 32-bit AArch32 execution state. In addition to the core instruction set, ARMv8 defines features for memory management, exception handling, virtualization, and security, providing the architectural foundation for modern Arm-based processors. The ARMv8 provide 32 128-bit Single-Instruction Multiple-Data (SIMD) registers through the ARM NEON extension, as well as optional dedicated cryptographic instructions for accelerating AES.
 
 %Our target ARM Cortex A55 is ARMv8 compliant and has support to both ARM NEON and AES extensions. Furthermore, ARM Cortex A55 is a quad-core processor with the DynamicIQ technology, where each core has its own energy and frequency controller to dynamically select the operational frequency accordingly to the current workload. It core is a 8 stage pipeline and contain its own set of vector registers.
 
@@ -355,18 +367,16 @@ The most relevant intrinsics for this work are listed below, with their suffixes
 
 In particular, NEON does not provide arithmetic intrinsics for 64-bit integer operands in all the required operations, which poses a significant challenge for this work, as each CRT modulus must be represented using 64-bit words.
 
-\subsection{ARM Cortex-A55}
+\subsection{Target ARM Cores}
 
-The target processor, the ARM Cortex-A55, implements the ARMv8-A architecture and supports both the ARM NEON SIMD instruction set and the AES cryptographic extension.      %NEON enables data-parallel processing by performing operations on multiple data elements within vector registers, making it suitable for accelerating computationally intensive workloads. The AES extension provides hardware instructions for accelerating AES encryption and decryption operations.
-The Cortex-A55 is designed for energy-efficient performance in multicore systems and supports DynamIQ, ARM's technology for integrating Cortex processors into a shared processing cluster. In a quad-core configuration, the processor contains four cores, each with its own execution resources and architectural state, including its own set of NEON registers and level 1 and level 2 caches. The cores can operate at frequencies managed by the platform's power-management system, allowing performance and energy consumption to be adjusted according to workload demands.
+The Orange Pi 4 Pro is equipped with an ARM-based heterogeneous multicore processor featuring two Cortex-A76 and six Cortex-A55 cores and 4~GB of RAM memory. Both core types implement the ARMv8.2-A architecture and support the ARM NEON SIMD instruction set and the AES cryptographic extensions. %NEON enables data-parallel computation by allowing operations to be performed simultaneously on multiple data elements held in vector registers, making it particularly suitable for accelerating computationally intensive workloads. The AES extensions, in turn, provide dedicated hardware instructions for accelerating AES encryption and decryption operations, reducing the computational overhead associated with cryptographic workloads.
 
-Each Cortex-A55 core features an eight-stage pipeline for integer instructions and a ten-stage pipeline for floating-point and NEON instructions, allowing the processor to execute different classes of operations through dedicated datapaths. %Each core also maintains its own architectural register state, including the NEON register file, which contains thirty-two 128-bit vector registers in AArch64 execution state. These registers enable SIMD operations to process multiple data elements within a single instruction, which is particularly beneficial for the vectorized arithmetic operations investigated in this work. [Arm Documentation Service](https://documentation-service.arm.com/static/5f1fe66bbb903e39c84d7d75?utm_source=chatgpt.com)
+The processor adopts ARM's DynamIQ technology, which enables heterogeneous Cortex cores to be integrated into a shared processing cluster, facilitating coordinated resource management and improving flexibility in workload allocation. This architecture combines the performance-oriented Cortex-A76 cores with the energy-efficient Cortex-A55 cores, allowing workloads to be distributed according to their computational demands and performance requirements. Each core maintains its own architectural state, execution resources, and private level-1 caches, while the cluster architecture supports cache coherency and resource sharing across cores. Furthermore, the platform's power-management mechanisms dynamically regulate core operating frequencies and power states, enabling a trade-off between performance and energy consumption according to workload demands.
 
-%The Cortex-A55's support for the ARMv8-A architecture and its NEON and cryptographic extensions makes it a suitable target for evaluating SIMD optimizations. However, the exact number of cores, supported extensions, and available frequency-management capabilities depend on the specific system-on-chip (SoC) implementation. [Arm](https://www.arm.com/products/silicon-ip-cpu/cortex-a/cortex-a55?utm_source=chatgpt.com)
+The Cortex-A55 is designed to deliver energy-efficient performance in multicore environments. Each core features an eight-stage pipeline for integer execution and a ten-stage pipeline for floating-point and NEON execution. On other hard, The Cortex-A76 is designed to deliver high-performance computing capabilities. It features a superscalar, out-of-order execution architecture with 13 stages for integer execution, while floating-point and NEON operations are handled by dedicated execution pipelines.
 
 \section{OpenMP}
 
-Open Multi-Processing (OpenMP)~\cite{openmp} is an application programming interface (API) designed to facilitate shared-memory parallel programming in C, C++, and Fortran. It provides a set of compiler directives, runtime library routines, and environment variables that enable developers to parallelize a program with relatively small modifications to existing sequential code. Consequently, OpenMP provides a convenient approach for exploiting thread-level parallelism (TLP) and the multicore capabilities of the ARM Cortex-A55 processor for the CKKS operations considered in this work.
+Open Multi-Processing (OpenMP) is an application programming interface (API) designed to facilitate shared-memory parallel programming in C, C++, and Fortran. It provides a set of compiler directives, runtime library routines, and environment variables that enable developers to parallelize a program with relatively small modifications to existing sequential code. Consequently, OpenMP provides a convenient approach for exploiting thread-level parallelism (TLP) and the multicore capabilities of the Orange Pi 4 Pro processor for the CKKS operations considered in this work.
 
-OpenMP follows a fork-join execution model, in which a master thread creates a team of worker threads to execute parallel regions and subsequently synchronizes with them at the end of the computation. This programming model makes OpenMP particularly suitable for exploiting multicore CPU architectures, as ARM Cortex-A55, where independent computations can be distributed among multiple processing cores to improve performance and reduce execution time. In this work, OpenMP is used to parallelize selected client-side operations, allowing the implementation to take advantage of the available CPU parallelism.
-
+OpenMP follows a fork-join execution model, in which a master thread creates a team of worker threads to execute parallel regions and subsequently synchronizes with them at the end of the computation. This programming model makes OpenMP particularly suitable for exploiting multicore CPU architectures, where independent computations can be distributed among multiple processing cores to improve performance and reduce execution time. In this work, OpenMP is used to parallelize selected client-side operations, allowing the implementation to take advantage of the available CPU parallelism.

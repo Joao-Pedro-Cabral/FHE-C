@@ -1,4 +1,4 @@
-%!TEX root=main.tex
+
 \chapter{Work Methodology} \label{cap:metodo}
 
 In this section, we describe the main steps comprising the adopted waterfall work methodology: state-of-the-art analysis, requirements specification, implementation, evaluation and documentation. Table~\ref{tab:gann} presents the project timeline, illustrating how the activities are distributed over the five-month project period. The first four phases are performed sequentially, with each phase beginning after the completion of the previous one. In contrast, the documentation phase is conducted continuously throughout the project and therefore runs in parallel with all other phases.
@@ -35,14 +35,14 @@ This decision is motivated by the rapidly evolving nature of CKKS server-side op
 \section{Implementation}
 \label{metodo:imp}
 
-The implementation phase constitutes the larger development stage of the project, during which the proposed software is developed. To facilitate development and initial functional validation, we first implemented a platform-agnostic reference implementation of the CKKS operations in the C programming language.
+The implementation phase constitutes the larger development stage of the project, during which the proposed software is created. To facilitate development and initial functional validation, we first implemented a platform-agnostic reference implementation of the CKKS operations in the C programming language.
 
-Once it functionality was validated, we progressively introduced platform-specific optimizations targeting ARMv8-based edge devices. In particular, we explored techniques for exploiting SIMD parallelism through the ARM NEON extension and thread-level parallelism through the multiple cores available on the target platforms with OpenMP.
+Once it functionality was validated, we progressively introduced platform-specific optimizations targeting ARMv8-based edge devices. In particular, we explored techniques for exploiting SIMD parallelism through the ARM NEON extension, hardware accelerated cryptographic operations (AES extensions) and thread-level parallelism through the multiple cores available on the target platforms with OpenMP.
 
 \section{Evaluation}
 \label{metodo:eval}
 
-During the evaluation phase, we assess the extent to which the proposed implementation satisfies the project requirements. In particular, we evaluate its performance on ARMv8-based edge platforms and analyze the impact of the proposed vectorization and multicore optimizations.
+During the evaluation phase, we assess the extent to which the proposed implementation satisfies the project requirements. In particular, we evaluate its performance on ARMv8-based edge platforms and analyze the impact of the proposed vectorization and multicore optimizations over the baseline.
 
 Furthermore, we compare the performance of the proposed implementation with representative state-of-the-art FHE libraries~\cite{al2022openfhe,sealcrypto,brakerski2014leveled}. This comparison allows us to quantify the benefits of the proposed solution.
 
